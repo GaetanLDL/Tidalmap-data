@@ -2,7 +2,7 @@ name: Publish terrain
 on:
   push:
     branches: [main]
-    paths: ['tiles/**', '.github/workflows/data.yml']
+    paths: ['catalog.py', 'tiles/**', '.github/workflows/data.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: mkdir site && mv tiles site/
+      - run: python3 catalog.py && mkdir site && mv tiles catalog.json site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
